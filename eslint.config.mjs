@@ -12,6 +12,13 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Preserved legacy presentation components from the previous homepage.
+    // They are not part of the production component graph.
+    "app/CreatorCard.tsx",
+    "app/components/AnimatedCounter.tsx",
+    "app/components/CreatorCard.tsx",
+    "app/components/FloatingParticles.tsx",
+    "app/components/PremiumCinematicBackground.tsx",
   ]),
 ]);
 

@@ -1,0 +1,6 @@
+import Link from "next/link";
+
+type Props = { eyebrow: string; title: string; intro: string; capabilities: readonly string[]; outcomes: readonly string[]; cta: string; service: string; featured?: readonly {name:string;label:string;href:string}[] };
+export default function ServiceDetail({ eyebrow, title, intro, capabilities, outcomes, cta, service, featured=[] }: Props) {
+  return <main className="inner-page service-detail"><header className="page-hero"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{intro}</p><Link className="button primary" href={`/contact?service=${service}`}>{cta} ↗</Link></header><section className="service-detail-grid"><article><span className="eyebrow">Capabilities</span><ul>{capabilities.map(item => <li key={item}>{item}</li>)}</ul></article><article><span className="eyebrow">What the system is designed to do</span><ul>{outcomes.map(item => <li key={item}>{item}</li>)}</ul></article></section>{featured.length>0&&<section className="featured-service-work"><span className="eyebrow">Relevant work</span>{featured.map(item=><Link key={item.name} href={item.href}><span>{item.label}</span><h2>{item.name}</h2><b>Explore ↗</b></Link>)}</section>}<aside className="case-cta"><h2>Ready to connect the pieces?</h2><Link className="button primary" href={`/contact?service=${service}`}>Start a project ↗</Link></aside></main>;
+}
